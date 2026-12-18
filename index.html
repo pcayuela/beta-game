@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Beta Game</title>
+<meta name="description" content="Beta Game: juego de terror en 3D para jugar en el navegador.">
+<link rel="icon" type="image/png" href="BetaIcon.png">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #05060f; overflow: hidden; }
+  canvas { width: 100vw; height: 100vh; display: block; touch-action: none; }
+  @supports (height: 100dvh) { canvas { height: 100dvh; } }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             color: #fff; font: 16px sans-serif; background: #05060f; }
+  #loading img { width: min(60vmin, 360px); }
+  #bar { width: min(70vw, 360px); height: 10px; margin-top: 18px; border: 1px solid #5b6cff; border-radius: 6px; overflow: hidden; }
+  #fill { width: 0; height: 100%; background: #e3151c; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loading">
+  <img src="BetaIcon.png" alt="Beta Game">
+  <div id="bar"><div id="fill"></div></div>
+  <p id="msg">Cargando...</p>
+</div>
+<script src="BetaGameWeb.loader.js"></script>
+<script>
+  var canvas = document.getElementById("unity-canvas");
+  createUnityInstance(canvas, {
+    dataUrl: "BetaGameWeb.data.unityweb",
+    frameworkUrl: "BetaGameWeb.framework.js.unityweb",
+    codeUrl: "BetaGameWeb.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Beta Game",
+    productName: "Beta Game",
+    productVersion: "0.1.0"
+  }, function (p) {
+    document.getElementById("fill").style.width = Math.round(p * 100) + "%";
+  }).then(function () {
+    document.getElementById("loading").style.display = "none";
+  }).catch(function (e) {
+    document.getElementById("msg").textContent = "No se pudo cargar el juego: " + e;
+  });
+</script>
+</body>
+</html>
